@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESC,
     lang: "he",
     dir: "rtl",
-    start_url: "/",
+    start_url: "/atlas",
     scope: "/",
     display: "standalone",
     background_color: "#060911",

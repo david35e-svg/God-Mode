@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const at = new Date();
   const paths = [
-    "/", "/spots", "/shop", "/events", "/destinations", "/guides", "/planner", "/community", "/contact",
+    "/", "/atlas", "/spots", "/shop", "/events", "/destinations", "/guides", "/planner", "/community", "/contact",
     ...DESTINATIONS.map((d) => `/destinations/${d.id}`),
     ...EVENTS.map((e) => `/events/${e.id}`),
     ...GUIDES.map((g) => `/guides/${g.id}`),

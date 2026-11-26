@@ -149,7 +149,7 @@ export function GameWall() {
           ))}
         </ul>
         <p className="start-cta big">
-          <Link className="btn" href="/">להיכנס לאטלס</Link>
+          <Link className="btn" href="/atlas">להיכנס לאטלס</Link>
           <Link className="btn ghost" href="/spots">כל המקומות</Link>
         </p>
       </section>

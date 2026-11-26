@@ -125,7 +125,7 @@ export function QuestMap() {
             <div><dt>אירועים</dt><dd className="num">{String(events).padStart(2, "0")}</dd></div>
           </dl>
           <p className="start-cta">
-            <Link className="btn" href="/">קחו אותי פנימה</Link>
+            <Link className="btn" href="/atlas">קחו אותי פנימה</Link>
             <Link className="btn ghost" href="/spots">כל המקומות</Link>
           </p>
         </div>
