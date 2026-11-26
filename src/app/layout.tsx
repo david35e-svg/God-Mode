@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Chrome } from "@/components/Chrome";
 import { A11yMenu } from "@/components/A11yMenu";
 import { CookieNotice } from "@/components/CookieNotice";
 import { InstallApp } from "@/components/InstallApp";
@@ -54,11 +55,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="he" dir="rtl" className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">דילוג לתוכן</a>
-        <Hud />
+        <Chrome><Hud /></Chrome>
         <AuthProvider>
-          <Header />
+          <Chrome><Header /></Chrome>
           <main id="main">{children}</main>
-          <Footer />
+          <Chrome><Footer /></Chrome>
           <A11yMenu />
           <CookieNotice />
           <InstallApp />

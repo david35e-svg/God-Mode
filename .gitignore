@@ -13,3 +13,5 @@ ui-debug*
 *.tsbuildinfo
 next-env.d.ts
 .impeccable
+preview
+.preview-hold

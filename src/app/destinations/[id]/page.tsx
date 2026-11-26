@@ -8,12 +8,20 @@ import { Status } from "@/components/Status";
 import { PartnerLinks } from "@/components/PartnerLinks";
 import { distanceKm } from "@/lib/geo";
 import { ORIGIN } from "@/data/content";
+import { SITE_NAME } from "@/lib/site";
 
 type P = { params: Promise<{ id: string }> };
 export const generateStaticParams = () => DESTINATIONS.map((d) => ({ id: d.id }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const d = destination((await params).id);
-  return { title: d?.name ?? "יעד", description: d?.pitch };
+  if (!d) return { title: "יעד" };
+  // תמונת שיתוף משלו לכל יעד, מיוצרת ב-scripts/build-og.mjs
+  const images = [{ url: `/og/${d.id}.jpg`, width: 1200, height: 630, alt: `${d.name}: מקומות גיימינג ב${d.name}` }];
+  return {
+    title: d.name, description: d.pitch,
+    openGraph: { title: `${d.name} | ${SITE_NAME}`, description: d.pitch, images },
+    twitter: { card: "summary_large_image", title: `${d.name} | ${SITE_NAME}`, description: d.pitch, images: images.map((i) => i.url) },
+  };
 }
 
 export default async function Page({ params }: P) {

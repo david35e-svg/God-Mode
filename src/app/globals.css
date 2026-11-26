@@ -381,7 +381,12 @@ a.pocket:hover::after { opacity: 1; transform: translateX(-45%); }
 .p-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
 .partners .p-note { font-size: .84rem; color: var(--dim); margin: 12px 0 0; }
 .narrow .partners { margin-block: 22px; }
-.clicks { border-collapse: collapse; min-width: 260px; }
+.clicks { border-collapse: collapse; width: 100%; max-width: 560px; margin-block: 12px 26px; table-layout: fixed; }
+.clicks caption { text-align: start; color: var(--dim); font-size: .83rem; letter-spacing: .06em; padding-bottom: 6px; }
+.clicks th, .clicks td { padding: 8px 10px; }
+.clicks td:nth-child(2) { font-family: var(--font-mono); }
+/* נתיבים ארוכים נשברים במקום לדחוף את הטבלה מעבר למסך */
+.clicks td:first-child { overflow-wrap: anywhere; }
 .clicks th, .clicks td { text-align: start; padding: 8px 14px; border-bottom: 1px solid var(--edge); }
 .clicks th { color: var(--dim); font-size: .83rem; letter-spacing: .06em; }
 
@@ -489,3 +494,225 @@ html[data-motion="off"] .atlas-flow, html[data-motion="off"] .pulse, html[data-m
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .atlas-flow, .city .halo, .pulse { animation: none !important; }
 }
+
+
+/* ---------- דף הנחיתה: כרזת ארקייד. בהיר, רועש, ונגמר בחושך של המשחק ---------- */
+.start {
+  --paper: #FFF1DE; --ink: #100C18; --ink-soft: #4A4155;
+  position: relative; background: var(--paper); color: var(--ink); overflow: clip;
+}
+.start ::selection { background: var(--ink); color: var(--paper); }
+.start a { color: inherit; }
+.start a:hover { color: inherit; }
+.start :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* כתמי צבע רוויים שזזים לאט מאחורי הכול */
+.aurora { position: absolute; inset: -14% -6% auto; height: 900px; z-index: 0; filter: blur(64px); opacity: .9; pointer-events: none; }
+.aurora i {
+  position: absolute; display: block; width: 48vw; height: 44vw; max-width: 660px; max-height: 600px;
+  border-radius: 48% 52% 60% 40%; background: var(--c); opacity: .5;
+  animation: drift 24s var(--ease) infinite alternate;
+}
+.aurora i:nth-child(1) { inset-inline-end: -8%; top: -14%; }
+.aurora i:nth-child(2) { inset-inline-end: 26%; top: 2%; animation-duration: 30s; animation-delay: -7s; }
+.aurora i:nth-child(3) { inset-inline-start: -6%; top: 16%; animation-duration: 27s; animation-delay: -13s; }
+.aurora i:nth-child(4) { inset-inline-start: 28%; top: -12%; animation-duration: 33s; animation-delay: -4s; }
+@keyframes drift { to { transform: translate3d(4%, 8%, 0) scale(1.18) rotate(8deg); } }
+
+.start > section, .start > .ticker, .start > .gate { position: relative; z-index: 1; }
+
+.start-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.4em; }
+.start-sec { padding-block: clamp(30px, 5vh, 58px) 0; }
+.start .title-m { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0 0 .5em; }
+.sec-lead { max-width: 56ch; color: var(--ink-soft); }
+
+/* כפתור על נייר: מלבן צבע עם צל מוצק, כמו מדבקה */
+.start .btn {
+  background: var(--ink); color: var(--paper); box-shadow: 6px 6px 0 #FF3D7A; filter: none;
+  font-weight: 700;
+}
+.start .btn:hover { color: var(--paper); transform: translate(-2px, -2px); box-shadow: 9px 9px 0 #FF3D7A; filter: none; }
+.start .btn:hover::after { opacity: 0; }
+.start .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.start .btn.ghost:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+
+.ticker { margin-block: clamp(42px, 7vh, 78px); padding-block: 16px; background: var(--ink); overflow: hidden; }
+.ticker-run { display: flex; width: max-content; animation: slide 58s linear infinite; }
+.ticker ul { display: flex; gap: 10px; padding-inline-end: 10px; }
+.ticker li {
+  font-family: var(--mono); font-size: .86rem; white-space: nowrap; font-weight: 500;
+  color: var(--c); padding: 7px 16px; box-shadow: inset 0 0 0 2px var(--c);
+}
+@keyframes slide { to { transform: translateX(50%); } }
+
+.pitch { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); }
+.pitch-card {
+  background: var(--c); color: var(--ink); padding: 28px 26px 26px;
+  clip-path: var(--panel-clip); box-shadow: 10px 10px 0 var(--ink);
+}
+.pitch-card > svg { margin-bottom: 18px; }
+.pitch-card h3 { font: 900 1.5rem/1.08 var(--display); letter-spacing: -.035em; margin-bottom: .5em; }
+.pitch-card p { font-size: .99rem; margin: 0; }
+
+/* מד הנדירות על כרטיס לבן צריך גוונים כהים יותר מאשר על רקע כהה */
+.start .rarity { color: #5B5360; }
+.start .r2 { color: #0A7A74; }
+.start .r3 { color: #6A3FB5; }
+.start .r4 { color: #9A5A00; }
+.start .rarity-bars i { background: #DCD4C7; }
+.start .rarity-bars i[data-on="true"] { box-shadow: none; }
+
+.gfilter { display: flex; flex-wrap: wrap; gap: 9px; margin: 1.5em 0 1.6em; }
+.gfilter button {
+  background: transparent; color: var(--ink); cursor: pointer; padding: 9px 19px; border: 0;
+  box-shadow: inset 0 0 0 2px var(--ink); clip-path: var(--panel-clip);
+  font-family: var(--mono); font-size: .86rem; font-weight: 500;
+  transition: background .14s ease, color .14s ease;
+}
+.gfilter button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.gfilter button.on { background: var(--ink); color: var(--paper); }
+
+.gcards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.gcard {
+  position: relative; background: #fff; color: var(--ink); padding: 24px 20px 18px;
+  clip-path: var(--panel-clip); box-shadow: 8px 8px 0 var(--ink);
+  display: flex; flex-direction: column;
+}
+.gcard-rail { position: absolute; inset-block-start: 0; inset-inline: 0; height: 8px; background: var(--c); }
+.gcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.gcard-when { font-size: .7rem; letter-spacing: .16em; font-weight: 700; }
+.gcard-plats { display: flex; flex-wrap: wrap; gap: 5px; }
+.gcard-plats li { font-family: var(--mono); font-size: .66rem; padding: 3px 7px; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.gcard-name { font: 900 1.26rem/1.12 var(--display); letter-spacing: -.03em; margin-bottom: .34em; }
+.gcard-date { font-size: .88rem; font-weight: 600; margin: 0 0 .6em; }
+.gcard-note { font-size: .93rem; color: var(--ink-soft); margin: 0 0 1.2em; }
+.gcard-src {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+  font-family: var(--mono); font-size: .73rem; color: var(--ink-soft); text-decoration: none;
+}
+.gcard-src:hover { color: var(--ink); text-decoration: underline; }
+.gempty { color: var(--ink-soft); }
+
+/* מכאן נכנסים למשחק, והאור נכבה */
+.gate { background: var(--void); color: var(--text); margin-top: clamp(56px, 9vh, 104px); }
+.gate a { color: inherit; }
+.gate .title-m { color: var(--text); }
+.gate .btn { background: var(--amber); color: #06080E; box-shadow: none; }
+.gate .btn:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--amber) 45%, transparent)); }
+.gate .btn.ghost { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--edge-hot); }
+.gate .btn.ghost:hover { background: var(--edge); color: var(--text); }
+.gate :focus-visible { outline-color: var(--amber); }
+
+.turn { padding-block: clamp(76px, 13vh, 140px) clamp(20px, 4vh, 48px); }
+.turn-small { font-size: .74rem; letter-spacing: .3em; color: var(--amber); margin: 0 0 1.4em; font-family: var(--mono); }
+.turn-h { font: 900 clamp(1.9rem, 4.6vw, 3.3rem)/1.07 var(--display); letter-spacing: -.04em; color: var(--dim); }
+.turn-h b { color: var(--text); }
+.turn-small, .turn-h { opacity: 0; transform: translateY(18px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+.turn.on .turn-small { opacity: 1; transform: none; }
+.turn.on .turn-h { opacity: 1; transform: none; transition-delay: .14s; }
+
+.gate .start-sec { padding-bottom: clamp(50px, 8vh, 96px); }
+.worlds { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); }
+.worlds a {
+  display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 18px;
+  background: var(--panel); height: 100%; text-decoration: none;
+  clip-path: var(--panel-clip); box-shadow: inset 0 0 0 1px var(--edge);
+  transition: box-shadow .18s ease, transform .18s var(--snap), background .18s ease;
+}
+.worlds a:hover { background: var(--raised); box-shadow: inset 0 0 0 1px var(--c); transform: translateY(-3px); }
+.w-n { font-size: .74rem; letter-spacing: .16em; color: var(--c); }
+.w-name { font: 700 1.5rem/1.1 var(--display); letter-spacing: -.03em; margin-top: .14em; }
+.w-country { font-size: .76rem; letter-spacing: .08em; color: var(--dim); }
+.w-pitch { font-size: .94rem; color: var(--dim); margin-top: .5em; }
+.w-spots { font-size: .78rem; color: var(--c); margin-top: auto; padding-top: .9em; }
+
+.start-checked { color: var(--dim); font-size: .78rem; padding-block: 0 56px; background: var(--void); }
+
+@media (max-width: 560px) {
+  .pitch-card, .gcard { box-shadow: 6px 6px 0 var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .ticker-run { animation: none; }
+}
+
+/* ---------- לוח המשימות: מפת העולם ורמז לכל עיר ---------- */
+.quest { padding-block: clamp(56px, 10vh, 104px) 0; }
+.quest-head { max-width: 1200px; }
+.quest-kick {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 1.3em;
+  font-size: .74rem; letter-spacing: .3em; color: var(--ink); font-weight: 500;
+}
+.quest-kick span { height: 2px; background: var(--ink); flex: 1 1 0; max-width: 110px; }
+.quest-h1 { font: 900 clamp(2.5rem, 7.4vw, 5.2rem)/1.1 var(--display); letter-spacing: -.05em; }
+.quest-h1 > span { display: inline-block; }
+.quest-h1 .hot {
+  background: var(--c); color: var(--paper); padding: 0 .16em .06em;
+  box-shadow: 8px 8px 0 var(--ink); transform: rotate(-1.2deg); transition: background .4s var(--ease);
+}
+.quest-sub { max-width: 52ch; margin-top: 1.3em; font-size: clamp(1rem, 1.4vw, 1.16rem); color: var(--ink-soft); }
+.quest-grid { display: grid; gap: clamp(22px, 3vw, 34px); margin-top: clamp(26px, 4vh, 46px); }
+
+.quest-mapbox { background: #fff; padding: 16px 16px 14px; clip-path: var(--panel-clip); box-shadow: 10px 10px 0 var(--ink); }
+.quest-map { width: 100%; height: auto; overflow: visible; }
+.quest-land { fill: #DFD6C6; }
+.quest-route { fill: none; stroke: var(--c); stroke-width: .55; stroke-dasharray: 2 1.6; stroke-linecap: round; }
+.qhome circle { fill: var(--ink); r: 1.5; }
+.qhome text, .qpin text { font-family: var(--mono); font-size: 2.6px; letter-spacing: .12px; fill: #8A8073; }
+.qpin text { transition: fill .25s ease; }
+.qpin.on text { fill: var(--ink); font-weight: 500; }
+.qpin-dot { fill: var(--p); r: 1.8; transition: r .25s var(--snap); }
+.qpin.on .qpin-dot { r: 2.6; }
+.qpin-ring { fill: none; r: 4.6; stroke: var(--p); stroke-width: .5; opacity: .55; animation: ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ping { 0% { transform: scale(.55); opacity: .75; } 70%, 100% { transform: scale(1.25); opacity: 0; } }
+.qpin-hit { fill: transparent; r: 6; cursor: pointer; }
+/* במסך צר המפה מתכווצת, ולכן הסימונים והקו נמדדים גדול יותר ביחידות המפה */
+@media (max-width: 760px) {
+  .qhome circle { r: 2.9; }
+  .qpin-dot { r: 3.4; }
+  .qpin.on .qpin-dot { r: 4.8; }
+  .qpin-ring { r: 8.4; stroke-width: .9; }
+  .qpin-hit { r: 10; }
+  .qhome text, .qpin text { font-size: 5px; }
+  .quest-route { stroke-width: 1.1; stroke-dasharray: 3.4 2.6; }
+}
+
+.qcities { display: flex; flex-wrap: wrap; gap: 7px; }
+.qcities button {
+  background: transparent; color: var(--ink-soft); cursor: pointer; padding: 7px 14px; border: 0;
+  box-shadow: inset 0 0 0 2px #E2DACB; clip-path: var(--panel-clip);
+  font-size: .86rem; font-weight: 600; transition: color .14s ease, background .14s ease, box-shadow .14s ease;
+}
+.qcities button:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--p); }
+.qcities button.on { background: var(--p); color: var(--ink); box-shadow: inset 0 0 0 2px var(--p); }
+
+.quest-side { display: grid; gap: 16px; }
+.clue {
+  background: var(--ink); color: var(--paper); padding: 24px 24px 22px;
+  clip-path: var(--panel-clip); border-top: 8px solid var(--c);
+}
+.clue-k { font-size: .74rem; letter-spacing: .2em; color: var(--c); margin: 0 0 1em; }
+.clue-text { font: 600 clamp(1.08rem, 1.7vw, 1.34rem)/1.45 var(--body-font); margin: 0 0 1.1em; }
+.clue-ans { font-size: .95rem; color: #BDB3C6; margin: 0 0 1.4em; }
+.clue-ans .num { font-size: .72rem; letter-spacing: .16em; color: var(--c); margin-inline-end: .5em; }
+.clue-ans bdi { color: var(--paper); font-weight: 600; }
+.clue-ans em { color: #9E94A8; font-style: normal; }
+.clue-go { color: var(--c); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.clue-go:hover { color: var(--paper); }
+
+.quest-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.quest-gauges > div { background: #fff; padding: 12px 16px 10px; clip-path: var(--panel-clip); box-shadow: 6px 6px 0 var(--ink); }
+.quest-gauges dt { font-size: .7rem; letter-spacing: .14em; color: var(--ink-soft); }
+.quest-gauges dd { font: 500 1.7rem/1 var(--mono); margin-top: .14em; color: var(--ink); }
+.quest-gauges dd small { font-family: var(--body-font); font-size: .68rem; color: var(--ink-soft); margin-inline-start: 5px; }
+
+@media (min-width: 900px) {
+  .quest-side { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+  .clue { grid-row: span 2; }
+  .quest-side .start-cta { margin-top: 0; align-self: end; }
+}
+@media (max-width: 560px) {
+  .quest-h1 .hot { box-shadow: 5px 5px 0 var(--ink); }
+  .quest-mapbox { padding: 10px; box-shadow: 6px 6px 0 var(--ink); }
+  .quest { padding-block-start: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { .qpin-ring { animation: none; } }

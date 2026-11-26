@@ -9,7 +9,7 @@
 
 ## כללים
 - הכול בעברית ו-RTL. ב-PowerShell משתמשים ב-`npm.cmd` וב-`npx.cmd`.
-- המודל העסקי הוא שותפים בלבד. שותפים ב-`src/data/partners.ts`, והמזהים במשתני `NEXT_PUBLIC_AFF_*` ב-Vercel ולא בקוד.
+- המודל העסקי הוא שותפים בלבד. שותפים ב-`src/data/partners.ts`, והמזהים במשתני `NEXT_PUBLIC_AFF_*` ב-Vercel ולא בקוד. מצב ההרשמות ושלוש צורות המזהה ב-`docs/AFFILIATE.md`.
 - תאריך, מחיר או נתון נכנסים ל-`src/data/content.ts` רק עם מקור שנבדק.
 - כל הגישה לנתונים היא מהדפדפן, ולכן האבטחה יושבת ב-`firestore.rules`. כל שינוי בכללים דורש טסט ב-`tests/rules.test.mjs`.
 - האתר חסום למנועי חיפוש עד אישור התוכן המשפטי (`next.config.ts` ו-`src/app/layout.tsx`).
